@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Semua Event — EventKampus PNP</title>
+  <meta name="description" content="Cari dan telusuri seluruh kegiatan Politeknik Negeri Padang dengan kata kunci.">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📅</text></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Poppins:wght@600;700;800&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: { extend: {
+        colors: { navy:{50:'#eef4ff',100:'#dbe6ff',200:'#bed0ff',300:'#93b0ff',400:'#6085fc',500:'#3b60f5',600:'#2544ea',700:'#1d33d3',800:'#1e2faa',900:'#0e2049',950:'#081531'},
+                  golden:{300:'#fcd34d',400:'#fbbf24',500:'#f59e0b',600:'#d97706'} },
+        fontFamily:{ sans:['Inter','system-ui','sans-serif'], display:['Poppins','Inter','sans-serif'] } } },
+    };
+  </script>
+  <style type="text/tailwindcss">
+    .line-clamp-2{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+    .line-clamp-1{display:-webkit-box;-webkit-line-clamp:1;-webkit-box-orient:vertical;overflow:hidden}
+  </style>
+</head>
+
+<body class="bg-slate-50 font-sans text-slate-800 antialiased">
+  <div id="navbar"></div>
+
+  <!-- ================= HEADER: SEMUA EVENT & PENCARIAN ================= -->
+  <section class="bg-navy-950 pb-14 pt-10">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <span class="inline-flex items-center gap-2 rounded-full border border-golden-500/40 bg-golden-500/10 px-4 py-1.5 text-xs font-semibold uppercase tracking-widest text-golden-400">
+        🔍 Pencarian
+      </span>
+      <h1 class="mt-4 font-display text-3xl font-extrabold text-white sm:text-4xl">Semua Event</h1>
+      <p class="mt-2 max-w-2xl text-slate-300">Telusuri seluruh kegiatan dengan kata kunci. Untuk menelusuri per kategori, gunakan menu <b class="text-white">Lomba</b>, <b class="text-white">Seminar &amp; Workshop</b>, atau <b class="text-white">Kegiatan Jurusan</b>.</p>
+
+      <!-- Pencarian + urutan (halaman ini sengaja tanpa filter campur-aduk) -->
+      <div class="mt-7 grid gap-3 lg:grid-cols-[1fr_220px]">
+        <div class="relative">
+          <span class="pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 text-slate-400">
+            <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+          </span>
+          <input id="inpCari" type="text" placeholder="Cari judul event atau penyelenggara…"
+                 class="w-full rounded-xl border-0 bg-white py-3.5 pl-12 pr-4 text-sm text-navy-900 placeholder-slate-400 shadow focus:outline-none focus:ring-2 focus:ring-golden-400">
+        </div>
+        <select id="selUrut" class="rounded-xl border-0 bg-white px-4 py-3.5 text-sm text-navy-900 shadow focus:outline-none focus:ring-2 focus:ring-golden-400">
+          <option value="dekat">Tanggal Terdekat</option>
+          <option value="jauh">Tanggal Terjauh</option>
+          <option value="populer">Paling Populer</option>
+        </select>
+      </div>
+
+      <!-- Jalan pintas ke 3 halaman kategori -->
+      <div class="mt-4 flex flex-wrap gap-2 text-sm">
+        <a href="lomba.html" class="rounded-full border border-white/25 bg-white/10 px-4 py-2 font-semibold text-white transition hover:bg-white/20">🏆 Lomba</a>
+        <a href="seminar.html" class="rounded-full border border-white/25 bg-white/10 px-4 py-2 font-semibold text-white transition hover:bg-white/20">🎤 Seminar &amp; Workshop</a>
+        <a href="jurusan.html" class="rounded-full border border-white/25 bg-white/10 px-4 py-2 font-semibold text-white transition hover:bg-white/20">🎓 Kegiatan Jurusan</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= HASIL EVENT ================= -->
+  <main class="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8">
+    <div class="mb-6 flex items-center justify-between">
+      <p id="infoHasil" class="text-sm text-slate-500"></p>
+      <button id="btnReset" class="text-sm font-semibold text-navy-700 hover:text-golden-600">Reset pencarian</button>
+    </div>
+    <div id="gridEvent" class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3"></div>
+
+    <!-- Tampilan saat tidak ada hasil -->
+    <div id="kosong" class="hidden rounded-2xl border-2 border-dashed border-slate-300 bg-white py-16 text-center">
+      <p class="text-5xl">🔍</p>
+      <h3 id="kosongJudul" class="mt-4 font-display text-lg font-bold text-navy-900">Event tidak ditemukan</h3>
+      <p id="kosongTeks" class="mt-1 text-sm text-slate-500">Coba ubah kata kunci atau atur ulang pencarian Anda.</p>
+    </div>
+  </main>
+
+  <div id="footer"></div>
+
+  <script src="js/data.js"></script>
+  <script src="js/app.js"></script>
+  <script>
+    /* ============================================================
+       HALAMAN SEMUA EVENT — halaman bantu pencarian dari kotak
+       pencarian beranda (?q=kata kunci). Sengaja TIDAK punya
+       filter kategori/jurusan, supaya tidak mencampur adukkan
+       Lomba, Seminar, dan Kegiatan Jurusan dalam satu halaman.
+       ============================================================ */
+
+    const state = {
+      q: new URLSearchParams(location.search).get("q") || "",
+      urut: "dekat",
+    };
+
+    /* Terapkan nilai awal dari URL */
+    inpCari.value = state.q;
+
+    /* Filter + tampilkan hasil */
+    function tampilkan() {
+      let hasil = EVENTS.filter((e) => {
+        if (!state.q) return true;
+        const t = (e.judul + " " + e.penyelenggara + " " + e.lokasi).toLowerCase();
+        return t.includes(state.q.toLowerCase());
+      });
+
+      hasil.sort((a, b) =>
+        state.urut === "jauh" ? bandingTanggal(b, a)
+        : state.urut === "populer" ? (b.terdaftar || 0) - (a.terdaftar || 0)
+        : bandingTanggal(a, b));
+
+      infoHasil.textContent = state.q
+        ? `Hasil pencarian "${state.q}" — ${hasil.length} event ditemukan`
+        : `Menampilkan ${hasil.length} event`;
+      gridEvent.innerHTML = hasil.map((e) => kartuEvent(e)).join("");
+      kosong.classList.toggle("hidden", hasil.length !== 0);
+      gridEvent.classList.toggle("hidden", hasil.length === 0);
+      /* Pesan kosong: belum ada data vs terfilter */
+      if (EVENTS.length === 0) {
+        kosongJudul.textContent = "Belum ada event";
+        kosongTeks.textContent = "Informasi kegiatan terbaru akan segera hadir di sini.";
+      } else {
+        kosongJudul.textContent = "Event tidak ditemukan";
+        kosongTeks.textContent = "Coba ubah kata kunci atau atur ulang pencarian Anda.";
+      }
+    }
+
+    /* Pasang listener */
+    inpCari.addEventListener("input", (e) => { state.q = e.target.value; tampilkan(); });
+    selUrut.addEventListener("change", (e) => { state.urut = e.target.value; tampilkan(); });
+    btnReset.addEventListener("click", () => {
+      state.q = ""; state.urut = "dekat";
+      inpCari.value = ""; selUrut.value = "dekat";
+      history.replaceState(null, "", "events.html");
+      tampilkan();
+    });
+
+    tampilkan();
+  </script>
+</body>
+</html>

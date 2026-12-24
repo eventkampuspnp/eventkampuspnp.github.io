@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard Mahasiswa — EventKampus PNP</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📅</text></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Poppins:wght@600;700;800&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: { extend: {
+        colors: { navy:{50:'#eef4ff',100:'#dbe6ff',200:'#bed0ff',300:'#93b0ff',400:'#6085fc',500:'#3b60f5',600:'#2544ea',700:'#1d33d3',800:'#1e2faa',900:'#0e2049',950:'#081531'},
+                  golden:{300:'#fcd34d',400:'#fbbf24',500:'#f59e0b',600:'#d97706'} },
+        fontFamily:{ sans:['Inter','system-ui','sans-serif'], display:['Poppins','Inter','sans-serif'] } } },
+    };
+  </script>
+  <style type="text/tailwindcss">
+    .line-clamp-2{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+    .line-clamp-1{display:-webkit-box;-webkit-line-clamp:1;-webkit-box-orient:vertical;overflow:hidden}
+  </style>
+</head>
+
+<body class="bg-slate-50 font-sans text-slate-800 antialiased">
+  <div id="navbar"></div>
+
+  <main class="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8">
+
+    <!-- ============ SAMBUTAN ============ -->
+    <div class="rounded-2xl bg-gradient-to-r from-navy-900 to-navy-700 p-7 text-white sm:p-9">
+      <div class="flex flex-wrap items-center justify-between gap-5">
+        <div>
+          <h1 class="font-display text-2xl font-extrabold sm:text-3xl">Halo, <span id="sapaNama"></span> 👋</h1>
+          <p class="mt-2 text-slate-300">Berikut ringkasan kegiatan kampusmu di Politeknik Negeri Padang</p>
+          <span id="chipJurusan" class="mt-3 inline-flex items-center gap-2 rounded-full bg-white/10 px-4 py-1.5 text-sm font-medium text-golden-300 backdrop-blur"></span>
+        </div>
+        <div class="grid h-20 w-20 shrink-0 place-items-center rounded-2xl bg-golden-500 font-display text-3xl font-extrabold text-navy-900 shadow-lg" id="avatarHuruf"></div>
+      </div>
+    </div>
+
+    <!-- ============ STATISTIK ============ -->
+    <div class="mt-8 grid gap-5 sm:grid-cols-3">
+      <div class="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
+        <p class="text-sm text-slate-500">Event Diikuti</p>
+        <p id="statIkut" class="mt-1 font-display text-3xl font-extrabold text-navy-900">0</p>
+      </div>
+      <div class="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
+        <p class="text-sm text-slate-500">Event Sesuai Jurusan</p>
+        <p id="statJurusan" class="mt-1 font-display text-3xl font-extrabold text-navy-900">0</p>
+      </div>
+      <div class="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
+        <p class="text-sm text-slate-500">Total Event Aktif</p>
+        <p id="statTotal" class="mt-1 font-display text-3xl font-extrabold text-navy-900">0</p>
+      </div>
+    </div>
+
+    <!-- ============ PENGUMUMAN SPESIAL: PMCC 2026 ============ -->
+    <section class="mt-10 overflow-hidden rounded-3xl border-2 border-golden-300 bg-white shadow-sm">
+      <!-- Header pengumuman -->
+      <div class="relative overflow-hidden bg-gradient-to-r from-navy-950 to-navy-800 px-6 py-6 sm:px-8">
+        <div class="absolute -right-10 -top-10 h-40 w-40 rounded-full bg-golden-500/25 blur-2xl"></div>
+        <div class="relative flex flex-wrap items-center justify-between gap-4">
+          <div>
+            <span class="inline-flex items-center gap-2 rounded-full bg-golden-500 px-3 py-1 text-[11px] font-extrabold uppercase tracking-wider text-navy-950">
+              🔥 Pengumuman Spesial
+            </span>
+            <h2 class="mt-3 font-display text-xl font-extrabold text-white sm:text-2xl">
+              2026 PMCC ID <span class="text-golden-400">· PUBG Mobile Campus Challenge</span>
+            </h2>
+            <p class="mt-1 text-sm text-slate-300">Campus Qualifier Politeknik Negeri Padang — Free Registration!</p>
+          </div>
+          <a href="https://pmcc.id" target="_blank" rel="noopener"
+             class="shrink-0 rounded-xl bg-golden-500 px-5 py-3 font-display text-sm font-bold text-navy-950 transition hover:bg-golden-400 shadow-lg">
+            Daftar di pmcc.id
+          </a>
+        </div>
+      </div>
+
+      <div class="grid gap-6 p-5 sm:p-7 lg:grid-cols-[1.1fr_1fr]">
+
+        <!-- Dua poster -->
+        <div>
+          <p class="mb-3 text-xs font-bold uppercase tracking-wider text-slate-400">Poster Resmi</p>
+          <div class="grid grid-cols-2 gap-4">
+            <a href="img/poster-pmcc-1.jpg" target="_blank" rel="noopener" class="group block">
+              <img src="img/poster-pmcc-1.jpg" alt="Poster 2026 PMCC ID — Total hadiah Rp 2.000.000"
+                   loading="lazy"
+                   class="w-full rounded-xl border border-slate-200 shadow-sm transition duration-300 group-hover:-translate-y-1 group-hover:shadow-xl">
+              <p class="mt-2 text-center text-xs text-slate-400">Klik untuk memperbesar</p>
+            </a>
+            <a href="img/poster-pmcc-2.jpg" target="_blank" rel="noopener" class="group block">
+              <img src="img/poster-pmcc-2.jpg" alt="Poster 2026 PMCC ID — Detail hadiah Week 1 dan Week 2"
+                   loading="lazy"
+                   class="w-full rounded-xl border border-slate-200 shadow-sm transition duration-300 group-hover:-translate-y-1 group-hover:shadow-xl">
+              <p class="mt-2 text-center text-xs text-slate-400">Klik untuk memperbesar</p>
+            </a>
+          </div>
+        </div>
+
+        <!-- Info penting + caption -->
+        <div>
+          <p class="mb-3 text-xs font-bold uppercase tracking-wider text-slate-400">Info Penting</p>
+          <ul class="space-y-2.5 rounded-2xl bg-slate-50 p-4 text-sm text-slate-700">
+            <li class="flex items-center gap-2.5"><span>📅</span><b>Pendaftaran: 17 – 25 Oktober 2026</b></li>
+            <li class="flex items-center gap-2.5"><span>🎮</span>Online: <b>27 Oktober 2026</b> · Offline: <b>3 November 2026</b></li>
+            <li class="flex items-center gap-2.5"><span>🏆</span>Total Hadiah: <b class="text-golden-600">Rp 2.000.000</b> (Online 500rb + Offline 1,5jt)</li>
+            <li class="flex items-center gap-2.5"><span>📍</span>Politeknik Negeri Padang</li>
+            <li class="flex items-center gap-2.5"><span>🔗</span><a href="https://pmcc.id" target="_blank" rel="noopener" class="font-semibold text-navy-700 underline">https://pmcc.id</a></li>
+            <li class="flex items-center gap-2.5"><span>👤</span>CP Ashila: <a href="https://wa.me/6281326254338" target="_blank" rel="noopener" class="font-semibold text-navy-700 underline">0813-2625-4338</a></li>
+          </ul>
+
+          <!-- Caption / kata-kata pengumuman -->
+          <div class="mt-5">
+            <div class="mb-2.5 flex items-center justify-between">
+              <p class="text-xs font-bold uppercase tracking-wider text-slate-400">Caption Pengumuman</p>
+              <button id="btnSalinCaption" class="rounded-lg bg-navy-800 px-3 py-1.5 text-xs font-semibold text-white transition hover:bg-navy-900">
+                📋 Salin Teks
+              </button>
+            </div>
+            <div id="isiCaption" class="max-h-64 overflow-y-auto whitespace-pre-line rounded-2xl border border-slate-200 bg-slate-50 p-4 text-[13px] leading-relaxed text-slate-700">PANGGILAN UNTUK SELURUH PEJUANG CHICKEN DINNER POLITEKNIK NEGERI PADANG! 🐔🏆🔥
+
+Merasa jago main PUBG Mobile? atau squad kalian punya skill yang bikin kampus lain ketar-ketir? 👀
+
+THIS IS YOUR TIME! 💥
+
+Bawa nama POLITEKNIK NEGERI PADANG ke 2026 PMCC ID dan buktikan kalau squad kalian layak bersaing, mewakili kampus untuk angkat trofi juara!
+
+🎮 Campus Qualifier POLITEKNIK NEGERI PADANG
+🆓 FREE REGISTRATION!
+📅 Pendaftaran : 17 OKTOBER – 25 OKTOBER
+🏆 Total Hadiah : Rp. 2.000.000
+📍 POLITEKNIK NEGERI PADANG
+🔗 https://pmcc.id
+
+Tunggu apalagi? Tag squad jagoanmu, daftar sekarang dan buktikan POLITEKNIK NEGERI PADANG punya calon juara tahun ini! 👊😍</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="mt-10 grid gap-8 lg:grid-cols-[1fr_360px]">
+
+      <!-- ============ EVENT YANG DIIKUTI ============ -->
+      <section>
+        <h2 class="font-display text-xl font-bold text-navy-900">Event yang Kamu Ikuti</h2>
+        <p class="mt-1 text-sm text-slate-500">Jadwal kegiatan yang sudah kamu daftarkan</p>
+        <div id="listIkut" class="mt-5 space-y-4"></div>
+      </section>
+
+      <!-- ============ REKOMENDASI ============ -->
+      <aside>
+        <h2 class="font-display text-xl font-bold text-navy-900">Rekomendasi Untukmu</h2>
+        <p class="mt-1 text-sm text-slate-500">Berdasarkan jurusanmu</p>
+        <div id="listRekomendasi" class="mt-5 space-y-4"></div>
+      </aside>
+    </div>
+  </main>
+
+  <div id="footer"></div>
+
+  <script src="js/data.js"></script>
+  <script src="js/app.js"></script>
+  <script>
+    // ---------- Proteksi: halaman ini hanya untuk yang sudah login ----------
+    const user = Auth.user();
+    if (!user) { toast("Silakan masuk terlebih dahulu.", "error"); location.href = "login.html?next=dashboard.html"; }
+
+    else {
+      const jurusanUser = JURUSAN.find((j) => j.id === user.jurusan) || JURUSAN[0];
+      const ikut = Auth.daftarDiikuti();
+
+      // Sapaan
+      sapaNama.textContent = user.nama.split(" ")[0];
+      avatarHuruf.textContent = user.nama[0].toUpperCase();
+      chipJurusan.textContent = `${jurusanUser.icon} ${jurusanUser.nama}`;
+
+      // Statistik
+      statIkut.textContent = ikut.length;
+      statTotal.textContent = EVENTS.length;
+      statJurusan.textContent = EVENTS.filter((e) => e.jurusan === user.jurusan || e.jurusan === "umum").length;
+
+      // ---- Kartu event yang diikuti (versi ringkas + tombol batal) ----
+      const eventIkut = EVENTS.filter((e) => ikut.includes(e.id))
+                              .sort(bandingTanggal);
+
+      listIkut.innerHTML = eventIkut.length ? eventIkut.map((e) => {
+        const k = KATEGORI[e.kategori];
+        return `
+        <div class="flex flex-col gap-4 rounded-2xl border border-slate-200 bg-white p-5 shadow-sm sm:flex-row sm:items-center">
+          ${e.poster
+            ? `<img src="${e.poster[0]}" alt="${esc(e.judul)}" class="h-14 w-14 shrink-0 rounded-xl object-cover object-top shadow">
+               <span class="hidden">${k.icon}</span>`
+            : `<span class="grid h-14 w-14 shrink-0 place-items-center rounded-xl bg-gradient-to-br ${k.grad} text-2xl shadow">${k.icon}</span>`}
+          <div class="min-w-0 flex-1">
+            <span class="inline-block rounded-full ${k.chip} px-2.5 py-0.5 text-[11px] font-bold">${k.label}</span>
+            <h3 class="mt-1.5 font-display font-bold leading-snug text-navy-900 line-clamp-2">
+              <a href="event-detail.html?id=${e.id}" class="hover:text-navy-600">${esc(e.judul)}</a>
+            </h3>
+            <p class="mt-1 text-sm text-slate-500">${e.coming_soon ? "⏳ Coming Soon" : e.tanggal_akhir ? `${tglPanjang(e.tanggal)} – ${tglPanjang(e.tanggal_akhir)}` : `${tglPanjang(e.tanggal)} · ${esc(e.waktu)}`}</p>
+            <p class="text-sm text-slate-500">${e.lokasi ? esc(e.lokasi) + " · " : ""}${namaJurusan(e.jurusan)}</p>
+            ${(() => {
+              // Tampilkan ringkasan data formulir bila sudah mengisi pendaftaran
+              const d = Auth.pendaftaran(e.id);
+              if (!d) return "";
+              const baris = [
+                d.tim ? `👥 Tim: <b>${esc(d.tim)}</b>` : null,
+                `👤 ${esc(d.nama)}`,
+                `🏫 Jurusan: <b>${esc(d.asal)}</b>`,
+                d.hp ? `📱 ${esc(d.hp)}` : null,
+              ].filter(Boolean).join(" &nbsp;·&nbsp; ");
+              return `<p class="mt-1.5 rounded-lg bg-emerald-50 px-2.5 py-1.5 text-xs leading-relaxed text-emerald-700">✅ Terdaftar — ${baris}</p>`;
+            })()}
+          </div>
+          <div class="flex shrink-0 flex-wrap justify-end gap-2">
+            <a href="event-detail.html?id=${e.id}" class="rounded-xl border border-navy-200 px-4 py-2 text-sm font-semibold text-navy-800 hover:bg-navy-50">Detail</a>
+            <a href="daftar.html?id=${e.id}" class="rounded-xl border border-emerald-200 px-4 py-2 text-sm font-semibold text-emerald-700 hover:bg-emerald-50">${Auth.pendaftaran(e.id) ? "Ubah Data" : "Isi Formulir"}</a>
+            <button data-batal="${e.id}" class="rounded-xl border border-rose-200 px-4 py-2 text-sm font-semibold text-rose-600 hover:bg-rose-50">Batalkan</button>
+          </div>
+        </div>`;
+      }).join("") : `
+        <div class="rounded-2xl border-2 border-dashed border-slate-300 bg-white py-12 text-center">
+          <p class="text-4xl">📭</p>
+          <h3 class="mt-3 font-display font-bold text-navy-900">Belum ada event yang diikuti</h3>
+          <p class="mt-1 text-sm text-slate-500">Yuk, daftar event menarik sekarang juga!</p>
+          <a href="events.html" class="mt-5 inline-block rounded-xl bg-navy-800 px-6 py-2.5 text-sm font-semibold text-white hover:bg-navy-900">Jelajahi Event</a>
+        </div>`;
+
+      // Tombol batalkan pendaftaran (hapus juga data formulirnya)
+      listIkut.querySelectorAll("[data-batal]").forEach((b) =>
+        b.addEventListener("click", () => {
+          Auth.batalPendaftaran(Number(b.dataset.batal));
+          toast("Pendaftaran dibatalkan.");
+          setTimeout(() => location.reload(), 700);
+        }));
+
+      // ---- Rekomendasi: event jurusan user (atau umum) yang belum diikuti ----
+      // Jurusan sendiri diprioritaskan agar event jurusan (mis. yang masih coming soon)
+      // tidak tergeser oleh event umum yang tanggalnya lebih dulu
+      const rekom = EVENTS
+        .filter((e) => (e.jurusan === user.jurusan || e.jurusan === "umum") && !ikut.includes(e.id))
+        .sort((a, b) =>
+          ((a.jurusan === user.jurusan ? 0 : 1) - (b.jurusan === user.jurusan ? 0 : 1)) || bandingTanggal(a, b))
+        .slice(0, 4);
+
+      listRekomendasi.innerHTML = rekom.length ? rekom.map((e) => {
+        const k = KATEGORI[e.kategori];
+        return `
+        <a href="event-detail.html?id=${e.id}" class="flex items-center gap-3 rounded-2xl border border-slate-200 bg-white p-4 shadow-sm transition hover:-translate-y-0.5 hover:shadow-md">
+          ${e.poster
+            ? `<img src="${e.poster[0]}" alt="${esc(e.judul)}" class="h-12 w-12 shrink-0 rounded-xl object-cover object-top">`
+            : `<span class="grid h-12 w-12 shrink-0 place-items-center rounded-xl bg-gradient-to-br ${k.grad} text-xl">${k.icon}</span>`}
+          <div class="min-w-0">
+            <p class="text-sm font-bold leading-snug text-navy-900 line-clamp-2">${esc(e.judul)}</p>
+            <p class="mt-1 text-xs text-slate-500">${tglKartu(e)} · ${namaJurusan(e.jurusan)}</p>
+          </div>
+        </a>`;
+      }).join("") : `
+        <div class="rounded-2xl border-2 border-dashed border-slate-300 bg-white py-10 text-center">
+          <p class="text-4xl">🎉</p>
+          <p class="mt-3 text-sm text-slate-500">Kamu sudah ikut semua event jurusanmu!</p>
+        </div>`;
+    }
+
+    // ---------- Fitur salin caption pengumuman ke clipboard ----------
+    document.getElementById("btnSalinCaption").addEventListener("click", async () => {
+      const teks = document.getElementById("isiCaption").innerText.trim();
+      try {
+        await navigator.clipboard.writeText(teks);
+        toast("Caption berhasil disalin! Tinggal tempel di Instagram 📋", "sukses");
+      } catch {
+        // Fallback untuk browser lama / koneksi tidak aman
+        const ta = document.createElement("textarea");
+        ta.value = teks; document.body.appendChild(ta); ta.select();
+        document.execCommand("copy"); ta.remove();
+        toast("Caption berhasil disalin!", "sukses");
+      }
+    });
+  </script>
+</body>
+</html>

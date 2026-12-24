@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Formulir Pendaftaran — EventKampus PNP</title>
+  <meta name="description" content="Formulir pendaftaran event Politeknik Negeri Padang.">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📝</text></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Poppins:wght@600;700;800&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: { extend: {
+        colors: { navy:{50:'#eef4ff',100:'#dbe6ff',200:'#bed0ff',300:'#93b0ff',400:'#6085fc',500:'#3b60f5',600:'#2544ea',700:'#1d33d3',800:'#1e2faa',900:'#0e2049',950:'#081531'},
+                  golden:{300:'#fcd34d',400:'#fbbf24',500:'#f59e0b',600:'#d97706'} },
+        fontFamily:{ sans:['Inter','system-ui','sans-serif'], display:['Poppins','Inter','sans-serif'] } } },
+    };
+  </script>
+  <style type="text/tailwindcss">
+    .line-clamp-2{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+    .line-clamp-1{display:-webkit-box;-webkit-line-clamp:1;-webkit-box-orient:vertical;overflow:hidden}
+  </style>
+</head>
+
+<body class="bg-slate-50 font-sans text-slate-800 antialiased">
+  <div id="navbar"></div>
+
+  <!-- ================= HEADER ================= -->
+  <section class="bg-navy-950 pb-12 pt-10">
+    <div class="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
+      <a href="#" id="linkKembali" class="inline-flex items-center gap-1.5 text-sm font-semibold text-golden-400 hover:text-golden-300">
+        <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="m15 18-6-6 6-6"/></svg>
+        Kembali ke Detail Event
+      </a>
+
+      <span class="mt-5 inline-flex items-center gap-2 rounded-full border border-golden-500/40 bg-golden-500/10 px-4 py-1.5 text-xs font-semibold uppercase tracking-widest text-golden-400">
+        📝 Formulir Pendaftaran
+      </span>
+      <h1 id="judulEvent" class="mt-4 font-display text-3xl font-extrabold leading-tight text-white sm:text-4xl">Memuat…</h1>
+      <p id="infoEvent" class="mt-2 text-slate-300"></p>
+    </div>
+  </section>
+
+  <!-- ================= FORM ================= -->
+  <main class="mx-auto max-w-4xl px-4 pb-20 pt-10 sm:px-6 lg:px-8">
+
+    <!-- Event tidak ditemukan -->
+    <div id="kosong" class="hidden rounded-2xl border-2 border-dashed border-slate-300 bg-white py-16 text-center">
+      <p class="text-5xl">🗂️</p>
+      <h2 class="mt-4 font-display text-xl font-bold text-navy-900">Event tidak ditemukan</h2>
+      <p class="mt-1 text-sm text-slate-500">Tautannya salah atau event sudah tidak tersedia.</p>
+      <a href="events.html" class="mt-6 inline-block rounded-xl bg-navy-800 px-6 py-3 font-semibold text-white hover:bg-navy-900">Lihat semua event</a>
+    </div>
+
+    <!-- Pendaftaran belum dibuka (coming soon) / periode sudah ditutup -->
+    <div id="tutup" class="hidden rounded-2xl border-2 border-rose-200 bg-white py-16 text-center">
+      <p class="text-5xl">🔒</p>
+      <h2 id="tutupJudul" class="mt-4 font-display text-xl font-bold text-navy-900">Pendaftaran Tidak Dibuka</h2>
+      <p id="tutupTeks" class="mt-1 text-sm text-slate-500"></p>
+      <a id="tutupLink" href="#" class="mt-6 inline-block rounded-xl bg-navy-800 px-6 py-3 font-semibold text-white hover:bg-navy-900">Lihat Detail Event</a>
+    </div>
+
+    <form id="formDaftar" class="hidden space-y-6">
+      <!-- Ringkasan event -->
+      <div class="flex items-start gap-4 rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
+        <img id="posterEvent" class="hidden h-20 w-20 shrink-0 rounded-xl object-cover object-top shadow" alt="">
+        <span id="ikonEvent" class="hidden grid h-20 w-20 shrink-0 place-items-center rounded-xl text-3xl"></span>
+        <div class="min-w-0 flex-1">
+          <span id="chipKategori" class="inline-block rounded-full px-2.5 py-0.5 text-[11px] font-bold"></span>
+          <p id="ringkasJudul" class="mt-1.5 font-display font-bold leading-snug text-navy-900"></p>
+          <p id="ringkasInfo" class="mt-1 text-sm text-slate-500"></p>
+        </div>
+        <span id="badgeBiaya" class="hidden shrink-0 rounded-full bg-emerald-100 px-3 py-1 text-xs font-bold text-emerald-700">Gratis</span>
+      </div>
+
+      <!-- Catatan singkat -->
+      <div class="rounded-xl border border-golden-300 bg-golden-50 p-4 text-sm text-navy-900">
+        <b>Perhatian:</b> isi data dengan benar. Data yang tersimpan hanya tersimpan di perangkat ini
+        (demo frontend) — jangan masukkan kata sandi atau data sensitif.
+      </div>
+
+      <!-- ===== Field wajib (dinamis per kategori) ===== -->
+      <div class="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
+        <h2 class="font-display text-lg font-bold text-navy-900">Data Pendaftar</h2>
+
+        <div class="mt-5 grid gap-5 sm:grid-cols-2">
+          <!-- HANYA SATU "Nama Ketua" — untuk lomba jadi ketua tim, untuk seminar jadi nama peserta -->
+          <div class="sm:col-span-2">
+            <label for="inpNama" class="block text-sm font-semibold text-navy-900">
+              <span id="labelNama">Nama Ketua Tim</span> <span class="text-rose-500">*</span>
+            </label>
+            <input id="inpNama" type="text" required autocomplete="name" placeholder="Nama lengkap"
+                   class="mt-1.5 w-full rounded-xl border border-slate-300 px-4 py-3 text-sm text-navy-900 placeholder-slate-400 focus:border-navy-400 focus:outline-none focus:ring-2 focus:ring-navy-200">
+          </div>
+
+          <!-- Hanya untuk lomba/festival -->
+          <div id="wrapTim" class="hidden">
+            <label for="inpTim" class="block text-sm font-semibold text-navy-900">Nama Tim <span class="text-rose-500">*</span></label>
+            <input id="inpTim" type="text" placeholder="cth: Saudare"
+                   class="mt-1.5 w-full rounded-xl border border-slate-300 px-4 py-3 text-sm text-navy-900 placeholder-slate-400 focus:border-navy-400 focus:outline-none focus:ring-2 focus:ring-navy-200">
+          </div>
+
+          <div>
+            <label for="inpAsal" class="block text-sm font-semibold text-navy-900">Jurusan / Prodi <span class="text-rose-500">*</span></label>
+            <input id="inpAsal" type="text" required placeholder="cth: Teknik Informatika"
+                   value="" autocomplete="off"
+                   class="mt-1.5 w-full rounded-xl border border-slate-300 px-4 py-3 text-sm text-navy-900 placeholder-slate-400 focus:border-navy-400 focus:outline-none focus:ring-2 focus:ring-navy-200">
+          </div>
+
+          <div>
+            <label for="inpHp" class="block text-sm font-semibold text-navy-900">No. WhatsApp <span class="text-rose-500">*</span></label>
+            <input id="inpHp" type="tel" required inputmode="tel" placeholder="08xxxxxxxxxx"
+                   class="mt-1.5 w-full rounded-xl border border-slate-300 px-4 py-3 text-sm text-navy-900 placeholder-slate-400 focus:border-navy-400 focus:outline-none focus:ring-2 focus:ring-navy-200">
+          </div>
+
+          <div class="sm:col-span-2">
+            <label for="inpEmail" class="block text-sm font-semibold text-navy-900">Email <span class="text-rose-500">*</span></label>
+            <input id="inpEmail" type="email" required autocomplete="email" placeholder="nama@email.com"
+                   class="mt-1.5 w-full rounded-xl border border-slate-300 px-4 py-3 text-sm text-navy-900 placeholder-slate-400 focus:border-navy-400 focus:outline-none focus:ring-2 focus:ring-navy-200">
+          </div>
+
+          <!-- Hanya untuk lomba/festival -->
+          <div id="wrapAnggota" class="hidden sm:col-span-2">
+            <label for="inpAnggota" class="block text-sm font-semibold text-navy-900">Nama Anggota Tim</label>
+            <textarea id="inpAnggota" rows="3" placeholder="Satu nama per baris (maks. 2 orang)"
+                      class="mt-1.5 w-full rounded-xl border border-slate-300 px-4 py-3 text-sm text-navy-900 placeholder-slate-400 focus:border-navy-400 focus:outline-none focus:ring-2 focus:ring-navy-200"></textarea>
+            <p class="mt-1 text-xs text-slate-400">Kosongkan bila keikutsertaan perorangan.</p>
+          </div>
+
+          <div class="sm:col-span-2">
+            <label for="inpCatatan" class="block text-sm font-semibold text-navy-900">Catatan (opsional)</label>
+            <textarea id="inpCatatan" rows="3" placeholder="Info tambahan untuk panitia"
+                      class="mt-1.5 w-full rounded-xl border border-slate-300 px-4 py-3 text-sm text-navy-900 placeholder-slate-400 focus:border-navy-400 focus:outline-none focus:ring-2 focus:ring-navy-200"></textarea>
+          </div>
+        </div>
+      </div>
+
+      <!-- Aksi -->
+      <div class="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+        <p class="text-xs text-slate-500">Pastikan data sudah benar sebelum mengirim.</p>
+        <div class="flex gap-3">
+          <a id="btnBatal" href="#" class="rounded-xl border border-slate-300 px-6 py-3 text-sm font-semibold text-slate-600 transition hover:bg-slate-100">
+            Batal
+          </a>
+          <button type="submit" class="rounded-xl bg-golden-500 px-7 py-3 font-display font-bold text-navy-950 shadow-md transition hover:bg-golden-400">
+            Kirim Pendaftaran
+          </button>
+        </div>
+      </div>
+    </form>
+
+    <!-- ===== Sukses ===== -->
+    <div id="sukses" class="hidden rounded-2xl border border-emerald-200 bg-white p-8 text-center shadow-sm">
+      <span class="mx-auto grid h-16 w-16 place-items-center rounded-full bg-emerald-100 text-3xl">✅</span>
+      <h2 class="mt-4 font-display text-2xl font-extrabold text-navy-900">Pendaftaran Terkirim!</h2>
+      <p class="mt-2 text-sm text-slate-600">Terima kasih, <b id="namaSukses"></b>. Pendaftaran kamu untuk
+        <b id="judulSukses"></b> sudah tercatat.</p>
+      <div id="ringkasSukses" class="mx-auto mt-5 max-w-md space-y-1.5 rounded-xl bg-slate-50 p-4 text-left text-sm text-slate-600"></div>
+      <div class="mt-6 flex flex-col justify-center gap-3 sm:flex-row">
+        <a href="dashboard.html" class="rounded-xl bg-navy-800 px-6 py-3 font-semibold text-white transition hover:bg-navy-900">Lihat di Dashboard</a>
+        <a id="btnKeEvent" href="events.html" class="rounded-xl border border-slate-300 px-6 py-3 font-semibold text-slate-600 transition hover:bg-slate-100">Kembali ke Event</a>
+      </div>
+    </div>
+  </main>
+
+  <div id="footer"></div>
+
+  <script src="js/data.js"></script>
+  <script src="js/app.js"></script>
+  <script>
+    /* ============ Utilitas ============ */
+    const params = new URLSearchParams(location.search);
+    const idEvent = Number(params.get("id"));
+    const event = EVENTS.find((e) => e.id === idEvent);
+
+    const form    = document.getElementById("formDaftar");
+    const kosong  = document.getElementById("kosong");
+    const sukses  = document.getElementById("sukses");
+
+    /* ============ Event tidak ditemukan ============ */
+    if (!event) {
+      kosong.classList.remove("hidden");
+      document.getElementById("judulEvent").textContent = "Event tidak ditemukan";
+    } else if ((event.coming_soon || pendaftaranDitutup(event)) && !Auth.pendaftaran(event.id)) {
+      /* ---- Pendaftaran belum dibuka / periode sudah ditutup ---- */
+      /* (pemeriksaan sebelum cek login — tidak perlu masuk untuk membuka form yang tertutup) */
+      document.getElementById("judulEvent").textContent = event.judul;
+      document.getElementById("infoEvent").textContent = event.coming_soon
+        ? "⏳ Coming Soon — timeline akan diumumkan"
+        : event.tanggal_akhir
+          ? `${tglPanjang(event.tanggal)} – ${tglPanjang(event.tanggal_akhir)} · ${event.lokasi}`
+          : `${tglPanjang(event.tanggal)} · ${event.lokasi}`;
+      document.getElementById("tutup").classList.remove("hidden");
+      document.getElementById("tutupJudul").textContent = event.coming_soon ? "Pendaftaran Belum Dibuka" : "Pendaftaran Ditutup";
+      document.getElementById("tutupTeks").textContent = event.coming_soon
+        ? "Event ini belum mengumumkan periode pendaftaran."
+        : `Periode pendaftaran ${event.registrasi || "telah berakhir"}.`;
+      document.getElementById("tutupLink").href = "event-detail.html?id=" + event.id;
+      document.title = `Pendaftaran Tidak Dibuka — ${event.judul}`;
+    } else {
+      /* ---- Proteksi: wajib login ---- */
+      const user = Auth.user();
+      if (!user) {
+        toast("Silakan masuk terlebih dahulu.", "error");
+        location.href = "login.html?next=" + encodeURIComponent("daftar.html?id=" + idEvent);
+      } else {
+        render(event, user);
+      }
+    }
+
+    function render(e, user) {
+      const k = KATEGORI[e.kategori] || KATEGORI.seminar;
+      const isLomba = ["lomba", "festival"].includes(e.kategori);   // lomba → field tim
+
+      /* ---- Isi header & ringkasan ---- */
+      document.title = `Daftar: ${e.judul} — EventKampus PNP`;
+      document.getElementById("judulEvent").textContent = e.judul;
+      document.getElementById("infoEvent").textContent = e.coming_soon
+        ? "⏳ Coming Soon — timeline akan diumumkan"
+        : `${tglPanjang(e.tanggal)} · ${e.waktu} · ${e.lokasi}`;
+
+      document.getElementById("linkKembali").href = `event-detail.html?id=${e.id}`;
+      document.getElementById("btnBatal").href    = `event-detail.html?id=${e.id}`;
+
+      const poster = document.getElementById("posterEvent");
+      const ikon   = document.getElementById("ikonEvent");
+      if (e.poster && e.poster[0]) { poster.src = e.poster[0]; poster.classList.remove("hidden"); }
+      else { ikon.textContent = k.icon; ikon.className = "grid h-20 w-20 shrink-0 place-items-center rounded-xl text-3xl bg-gradient-to-br " + k.grad; }
+
+      const chip = document.getElementById("chipKategori");
+      chip.textContent = `${k.icon} ${k.label}`;
+      chip.className = "inline-block rounded-full px-2.5 py-0.5 text-[11px] font-bold " + (k.chip || "bg-sky-100 text-sky-700");
+
+      document.getElementById("ringkasJudul").textContent = e.judul;
+      document.getElementById("ringkasInfo").textContent  = e.coming_soon
+        ? "⏳ Coming Soon"
+        : `${tglPanjang(e.tanggal)} · ${e.lokasi}`;
+
+      /* ---- Sesuaikan field: lomba vs seminar ---- */
+      // Lomba → butuh nama tim & anggota; seminar → cukup nama peserta
+      document.getElementById("wrapTim").classList.toggle("hidden", !isLomba);
+      document.getElementById("wrapAnggota").classList.toggle("hidden", !isLomba);
+      // SATU saja label nama: "Nama Ketua Tim" untuk lomba, "Nama Lengkap" untuk seminar
+      document.getElementById("labelNama").textContent = isLomba ? "Nama Ketua Tim" : "Nama Lengkap";
+      document.getElementById("inpNama").placeholder   = isLomba ? "Nama ketua tim" : "Nama lengkap";
+
+      /* ---- Isi otomatis dari akun yang login ---- */
+      document.getElementById("inpNama").value  = user.nama || "";
+      document.getElementById("inpEmail").value = user.email || "";
+      document.getElementById("inpAsal").value  =
+        (JURUSAN.find((j) => j.id === user.jurusan) || {}).nama || "";
+
+      /* ---- Sudah pernah daftar? tampilkan data lama ---- */
+      const lama = Auth.pendaftaran(e.id);
+      if (lama) {
+        document.getElementById("inpTim").value     = lama.tim || "";
+        document.getElementById("inpHp").value      = lama.hp || "";
+        document.getElementById("inpAnggota").value = lama.anggota || "";
+        document.getElementById("inpCatatan").value = lama.catatan || "";
+      }
+
+      form.classList.remove("hidden");
+
+      /* ---- Submit ---- */
+      form.addEventListener("submit", (ev) => {
+        ev.preventDefault();
+
+        Auth.isiPendaftaran({
+          idEvent : e.id,
+          nama    : document.getElementById("inpNama").value.trim(),
+          tim     : isLomba ? document.getElementById("inpTim").value.trim() : "",
+          asal    : document.getElementById("inpAsal").value.trim(),
+          hp      : document.getElementById("inpHp").value.trim(),
+          email   : document.getElementById("inpEmail").value.trim(),
+          anggota : isLomba ? document.getElementById("inpAnggota").value.trim() : "",
+          catatan : document.getElementById("inpCatatan").value.trim(),
+        });
+
+        /* ---- Tampilkan panel sukses ---- */
+        form.classList.add("hidden");
+        sukses.classList.remove("hidden");
+        document.getElementById("namaSukses").textContent  = document.getElementById("inpNama").value.trim();
+        document.getElementById("judulSukses").textContent = e.judul;
+        document.getElementById("btnKeEvent").href = `event-detail.html?id=${e.id}`;
+
+        const d = Auth.pendaftaran(e.id);
+        const baris = [
+          ["📝 Nama", d.nama],
+          isLomba && d.tim ? ["👥 Tim", d.tim] : null,
+          isLomba && d.anggota ? ["🤝 Anggota", d.anggota.replace(/\n/g, ", ")] : null,
+          ["🏫 Jurusan / Prodi", d.asal],
+          ["📱 WhatsApp", d.hp],
+          ["✉️ Email", d.email],
+          d.catatan ? ["💬 Catatan", d.catatan] : null,
+        ].filter(Boolean);
+
+        document.getElementById("ringkasSukses").innerHTML = baris.map(([l, v]) =>
+          `<p><span class="font-semibold text-navy-900">${l}:</span> ${esc(v || "-")}</p>`).join("");
+
+        toast("Pendaftaran berhasil terkirim! 🎉", "sukses");
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      });
+    }
+  </script>
+</body>
+</html>

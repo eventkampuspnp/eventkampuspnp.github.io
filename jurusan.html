@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kegiatan Jurusan — EventKampus PNP</title>
+  <meta name="description" content="Kegiatan internal 7 jurusan Politeknik Negeri Padang — pilih jurusan untuk melihat kegiatannya.">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎓</text></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Poppins:wght@600;700;800&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: { extend: {
+        colors: { navy:{50:'#eef4ff',100:'#dbe6ff',200:'#bed0ff',300:'#93b0ff',400:'#6085fc',500:'#3b60f5',600:'#2544ea',700:'#1d33d3',800:'#1e2faa',900:'#0e2049',950:'#081531'},
+                  golden:{300:'#fcd34d',400:'#fbbf24',500:'#f59e0b',600:'#d97706'} },
+        fontFamily:{ sans:['Inter','system-ui','sans-serif'], display:['Poppins','Inter','sans-serif'] } } },
+    };
+  </script>
+  <style type="text/tailwindcss">
+    .line-clamp-2{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+    .line-clamp-1{display:-webkit-box;-webkit-line-clamp:1;-webkit-box-orient:vertical;overflow:hidden}
+  </style>
+</head>
+
+<body class="bg-slate-50 font-sans text-slate-800 antialiased">
+  <div id="navbar"></div>
+
+  <!-- ================= HEADER: PILIH JURUSAN / JURUSAN TERPILIH ================= -->
+  <section class="bg-navy-950 pb-12 pt-10">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <!-- Tombol kembali ke daftar jurusan (muncul saat jurusan sudah dipilih) -->
+      <a id="linkKembali" href="jurusan.html"
+         class="hidden mb-4 inline-flex items-center gap-2 text-sm font-semibold text-golden-400 hover:text-golden-300">
+        <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="m19 12H5M12 19l-7-7 7-7"/></svg>
+        Semua Jurusan
+      </a>
+
+      <span id="chipHero" class="inline-flex items-center gap-2 rounded-full border border-golden-500/40 bg-golden-500/10 px-4 py-1.5 text-xs font-semibold uppercase tracking-widest text-golden-400">
+        🎓 Kegiatan Jurusan
+      </span>
+      <h1 id="judulHal" class="mt-4 font-display text-3xl font-extrabold text-white sm:text-4xl">Kegiatan Jurusan</h1>
+      <p id="subHal" class="mt-2 max-w-2xl text-slate-300">Pilih salah satu dari 7 jurusan Politeknik Negeri Padang untuk melihat kegiatan internalnya.</p>
+
+      <!-- Kontrol pencarian + urutan (hanya tampil di mode daftar) -->
+      <div id="kontrol" class="mt-6 hidden gap-3 lg:grid lg:grid-cols-[1fr_220px]">
+        <div class="relative">
+          <span class="pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 text-slate-400">
+            <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+          </span>
+          <input id="inpCari" type="text" placeholder="Cari kegiatan di jurusan ini…"
+                 class="w-full rounded-xl border-0 bg-white py-3.5 pl-12 pr-4 text-sm text-navy-900 placeholder-slate-400 shadow focus:outline-none focus:ring-2 focus:ring-golden-400">
+        </div>
+        <select id="selUrut" class="rounded-xl border-0 bg-white px-4 py-3.5 text-sm text-navy-900 shadow focus:outline-none focus:ring-2 focus:ring-golden-400">
+          <option value="dekat">Tanggal Terdekat</option>
+          <option value="jauh">Tanggal Terjauh</option>
+          <option value="populer">Paling Populer</option>
+        </select>
+      </div>
+    </div>
+  </section>
+
+  <main class="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8">
+
+    <!-- ============ MODE 1: PILIH JURUSAN (7 kartu jurusan) ============ -->
+    <section id="modePilih">
+      <div id="gridPilih" class="grid gap-5 sm:grid-cols-2 lg:grid-cols-3"></div>
+
+      <!-- Catatan: kegiatan umum tidak ada di sini, karena tiap jurusan punya halaman sendiri -->
+      <div class="mt-8 rounded-2xl border border-sky-100 bg-sky-50 p-5 text-sm leading-relaxed text-slate-600">
+        💡 <b>Kegiatan umum</b> (berlaku untuk semua jurusan) seperti webinar kampus dan open recruitment organisasi bisa dilihat di
+        <a href="index.html" class="font-semibold text-navy-700 underline">Beranda</a> atau
+        <a href="events.html" class="font-semibold text-navy-700 underline">Semua Event</a>.
+      </div>
+    </section>
+
+    <!-- ============ MODE 2: DAFTAR KEGIATAN JURUSAN TERPILIH ============ -->
+    <section id="modeDaftar" class="hidden">
+      <div class="mb-6 flex flex-wrap items-center justify-between gap-3">
+        <p id="infoHasil" class="text-sm text-slate-500"></p>
+        <div class="flex items-center gap-3">
+          <button id="btnReset" class="text-sm font-semibold text-navy-700 hover:text-golden-600">Reset filter</button>
+          <button id="btnGanti" class="rounded-xl border border-slate-300 bg-white px-4 py-2 text-sm font-semibold text-navy-800 transition hover:bg-slate-100">← Ganti Jurusan</button>
+        </div>
+      </div>
+
+      <!-- Chip kategori yang tersedia di jurusan ini -->
+      <div id="chips" class="mb-6 flex flex-wrap gap-2"></div>
+
+      <div id="gridEvent" class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3"></div>
+
+      <div id="kosong" class="hidden rounded-2xl border-2 border-dashed border-slate-300 bg-white py-16 text-center">
+        <p class="text-5xl">🎓</p>
+        <h3 id="kosongJudul" class="mt-4 font-display text-lg font-bold text-navy-900">Belum ada kegiatan</h3>
+        <p id="kosongTeks" class="mt-1 text-sm text-slate-500">Kegiatan jurusan ini akan segera hadir. Cek kembali nanti ya!</p>
+      </div>
+    </section>
+  </main>
+
+  <div id="footer"></div>
+
+  <script src="js/data.js"></script>
+  <script src="js/app.js"></script>
+  <script>
+    /* ============================================================
+       HALAMAN KEGIATAN JURUSAN — dua mode:
+       1. Tanpa parameter  -> tampilkan 7 kartu jurusan (pilih jurusan)
+       2. ?j=informatika   -> tampilkan HANYA kegiatan internal jurusan
+                              tsb (tidak dicampur jurusan lain / umum)
+       ============================================================ */
+
+    const jId = new URLSearchParams(location.search).get("j");
+    const jur = JURUSAN.find((x) => x.id === jId);
+
+    /* ---------- MODE 1: daftar 7 jurusan ---------- */
+    if (!jur) {
+      gridPilih.innerHTML = JURUSAN.map((j) => {
+        /* Hitung kegiatan internal jurusan ini */
+        const n = EVENTS.filter((e) => e.jurusan === j.id).length;
+        return `<a href="jurusan.html?j=${j.id}"
+          class="group flex items-center gap-4 rounded-2xl border border-slate-200 bg-white p-5 shadow-sm transition hover:-translate-y-1 hover:border-navy-300 hover:shadow-lg">
+          <span class="grid h-14 w-14 shrink-0 place-items-center rounded-2xl bg-gradient-to-br ${j.warna} text-2xl shadow-md">${j.icon}</span>
+          <div class="min-w-0 flex-1">
+            <p class="font-display font-bold text-navy-900">${j.nama}</p>
+            <p class="text-sm text-slate-500">${n} kegiatan internal</p>
+          </div>
+          <span class="text-navy-300 transition group-hover:translate-x-1 group-hover:text-navy-700">→</span>
+        </a>`;
+      }).join("");
+    }
+
+    /* ---------- MODE 2: daftar kegiatan jurusan terpilih ---------- */
+    else {
+      modePilih.classList.add("hidden");
+      modeDaftar.classList.remove("hidden");
+      kontrol.classList.remove("hidden");
+      linkKembali.classList.remove("hidden");
+      // Chip "Kegiatan Jurusan" disembunyikan — link "Semua Jurusan" sudah cukup
+      chipHero.classList.add("hidden");
+
+      judulHal.textContent = `Kegiatan ${jur.nama}`;
+      subHal.textContent = `Daftar kegiatan internal ${jur.nama} — tidak dicampur dengan jurusan lain.`;
+      document.title = `Kegiatan ${jur.nama} — EventKampus PNP`;
+      btnGanti.addEventListener("click", () => (location.href = "jurusan.html"));
+
+      /* HANYA kegiatan jurusan ini (strict) */
+      const daftar = EVENTS.filter((e) => e.jurusan === jur.id);
+
+      /* Chip kategori dibuat otomatis dari kategori yang benar-benar ada */
+      const katAda = [...new Set(daftar.map((e) => e.kategori))];
+      const daftarChip = [
+        { id: "", label: "Semua", icon: "✨" },
+        ...katAda.map((k) => ({ id: k, label: KATEGORI[k].label, icon: KATEGORI[k].icon })),
+      ];
+
+      const state = { q: "", chip: "", urut: "dekat" };
+
+      function renderChip() {
+        chips.innerHTML = daftarChip.map((c) => {
+          const aktif = state.chip === c.id;
+          return `<button data-kat="${c.id}"
+            class="rounded-full px-4 py-2 text-sm font-semibold transition ${aktif
+              ? "bg-navy-800 text-white shadow"
+              : "border border-slate-200 bg-white text-slate-600 hover:border-navy-300 hover:text-navy-800"}">
+            ${c.icon} ${c.label}
+          </button>`;
+        }).join("");
+        chips.querySelectorAll("button").forEach((b) =>
+          b.addEventListener("click", () => { state.chip = b.dataset.kat; tampilkan(); }));
+      }
+
+      function tampilkan() {
+        let hasil = daftar.filter((e) => {
+          const cocokQ = !state.q || (e.judul + " " + e.penyelenggara).toLowerCase().includes(state.q.toLowerCase());
+          const cocokChip = !state.chip || e.kategori === state.chip;
+          return cocokQ && cocokChip;
+        });
+
+        hasil.sort((a, b) =>
+          state.urut === "jauh" ? bandingTanggal(b, a)
+          : state.urut === "populer" ? (b.terdaftar || 0) - (a.terdaftar || 0)
+          : bandingTanggal(a, b));
+
+        infoHasil.textContent = `Menampilkan ${hasil.length} dari ${daftar.length} kegiatan ${jur.nama}`;
+        gridEvent.innerHTML = hasil.map((e) => kartuEvent(e)).join("");
+        kosong.classList.toggle("hidden", hasil.length !== 0);
+        gridEvent.classList.toggle("hidden", hasil.length === 0);
+        /* Pesan kosong: belum ada kegiatan jurusan vs terfilter */
+        if (daftar.length === 0) {
+          kosongJudul.textContent = `Belum ada kegiatan ${jur.nama}`;
+          kosongTeks.textContent = "Kegiatan jurusan ini akan segera hadir. Cek kembali nanti ya!";
+        } else {
+          kosongJudul.textContent = "Tidak ditemukan";
+          kosongTeks.textContent = 'Coba ubah kata kunci atau pilih chip "Semua".';
+        }
+        renderChip();
+      }
+
+      inpCari.addEventListener("input", (e) => { state.q = e.target.value; tampilkan(); });
+      selUrut.addEventListener("change", (e) => { state.urut = e.target.value; tampilkan(); });
+      btnReset.addEventListener("click", () => {
+        state.q = ""; state.chip = ""; state.urut = "dekat";
+        inpCari.value = ""; selUrut.value = "dekat";
+        tampilkan();
+      });
+
+      tampilkan();
+    }
+  </script>
+</body>
+</html>
