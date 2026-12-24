@@ -356,7 +356,7 @@
       document.getElementById("btnDaftar").addEventListener("click", () => {
         if (!Auth.user()) {
           toast("Silakan masuk terlebih dahulu untuk mendaftar.", "error");
-          setTimeout(() => (location.href = "login.html?next=" + encodeURIComponent("daftar.html?id=" + e.id)), 900);
+          setTimeout(() => (location.href = "login.html"), 900);
           return;
         }
         // Sudah pernah mengisi formulir → buka lagi (bisa diperbarui)

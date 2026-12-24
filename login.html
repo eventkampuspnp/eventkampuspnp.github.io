@@ -60,8 +60,8 @@
   <script src="js/data.js"></script>
   <script src="js/app.js"></script>
   <script>
-    // Jika sudah login, langsung ke dashboard
-    if (Auth.user()) location.href = "dashboard.html";
+    // Jika sudah login, langsung ke beranda
+    if (Auth.user()) location.href = "index.html";
 
     document.getElementById("formLogin").addEventListener("submit", (ev) => {
       ev.preventDefault();
@@ -81,9 +81,8 @@
       Auth.login({ nama: u.nama, email: u.email, jurusan: u.jurusan });
       toast("Selamat datang, " + u.nama.split(" ")[0] + "! 🎉", "sukses");
 
-      // Kembali ke halaman sebelumnya jika diminta, jika tidak ke dashboard
-      const next = new URLSearchParams(location.search).get("next");
-      setTimeout(() => (location.href = next || "dashboard.html"), 800);
+      // Setelah masuk: langsung ke beranda — jelajahi event dari sana
+      setTimeout(() => (location.href = "index.html"), 800);
     });
   </script>
 </body>

@@ -203,7 +203,7 @@
       const user = Auth.user();
       if (!user) {
         toast("Silakan masuk terlebih dahulu.", "error");
-        location.href = "login.html?next=" + encodeURIComponent("daftar.html?id=" + idEvent);
+        location.href = "login.html";
       } else {
         render(event, user);
       }

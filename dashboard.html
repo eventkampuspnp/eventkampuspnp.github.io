@@ -55,6 +55,23 @@
       </div>
     </div>
 
+    <div class="mt-10 grid gap-8 lg:grid-cols-[1fr_360px]">
+
+      <!-- ============ EVENT YANG DIIKUTI ============ -->
+      <section>
+        <h2 class="font-display text-xl font-bold text-navy-900">Event yang Kamu Ikuti</h2>
+        <p class="mt-1 text-sm text-slate-500">Jadwal kegiatan yang sudah kamu daftarkan</p>
+        <div id="listIkut" class="mt-5 space-y-4"></div>
+      </section>
+
+      <!-- ============ REKOMENDASI ============ -->
+      <aside>
+        <h2 class="font-display text-xl font-bold text-navy-900">Rekomendasi Untukmu</h2>
+        <p class="mt-1 text-sm text-slate-500">Berdasarkan jurusanmu</p>
+        <div id="listRekomendasi" class="mt-5 space-y-4"></div>
+      </aside>
+    </div>
+
     <!-- ============ PENGUMUMAN SPESIAL: PMCC 2026 ============ -->
     <section class="mt-10 overflow-hidden rounded-3xl border-2 border-golden-300 bg-white shadow-sm">
       <!-- Header pengumuman -->
@@ -139,22 +156,6 @@ Tunggu apalagi? Tag squad jagoanmu, daftar sekarang dan buktikan POLITEKNIK NEGE
       </div>
     </section>
 
-    <div class="mt-10 grid gap-8 lg:grid-cols-[1fr_360px]">
-
-      <!-- ============ EVENT YANG DIIKUTI ============ -->
-      <section>
-        <h2 class="font-display text-xl font-bold text-navy-900">Event yang Kamu Ikuti</h2>
-        <p class="mt-1 text-sm text-slate-500">Jadwal kegiatan yang sudah kamu daftarkan</p>
-        <div id="listIkut" class="mt-5 space-y-4"></div>
-      </section>
-
-      <!-- ============ REKOMENDASI ============ -->
-      <aside>
-        <h2 class="font-display text-xl font-bold text-navy-900">Rekomendasi Untukmu</h2>
-        <p class="mt-1 text-sm text-slate-500">Berdasarkan jurusanmu</p>
-        <div id="listRekomendasi" class="mt-5 space-y-4"></div>
-      </aside>
-    </div>
   </main>
 
   <div id="footer"></div>
@@ -164,7 +165,7 @@ Tunggu apalagi? Tag squad jagoanmu, daftar sekarang dan buktikan POLITEKNIK NEGE
   <script>
     // ---------- Proteksi: halaman ini hanya untuk yang sudah login ----------
     const user = Auth.user();
-    if (!user) { toast("Silakan masuk terlebih dahulu.", "error"); location.href = "login.html?next=dashboard.html"; }
+    if (!user) { toast("Silakan masuk terlebih dahulu.", "error"); location.href = "login.html"; }
 
     else {
       const jurusanUser = JURUSAN.find((j) => j.id === user.jurusan) || JURUSAN[0];

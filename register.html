@@ -71,7 +71,7 @@
   <script src="js/data.js"></script>
   <script src="js/app.js"></script>
   <script>
-    if (Auth.user()) location.href = "dashboard.html";
+    if (Auth.user()) location.href = "index.html";
 
     // Isi dropdown jurusan dari data
     document.getElementById("selJurusan").innerHTML =
@@ -95,7 +95,7 @@
 
       Auth.login({ nama: baru.nama, email: baru.email, jurusan: baru.jurusan });
       toast("Akun berhasil dibuat. Selamat datang! 🎉", "sukses");
-      setTimeout(() => (location.href = "dashboard.html"), 900);
+      setTimeout(() => (location.href = "index.html"), 900);
     });
   </script>
 </body>
