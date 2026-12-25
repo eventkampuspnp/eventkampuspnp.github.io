@@ -28,29 +28,31 @@
   <main class="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8">
 
     <!-- ============ SAMBUTAN ============ -->
-    <div class="rounded-2xl bg-gradient-to-r from-navy-900 to-navy-700 p-7 text-white sm:p-9">
-      <div class="flex flex-wrap items-center justify-between gap-5">
+    <div class="relative overflow-hidden rounded-2xl bg-gradient-to-r from-navy-900 via-indigo-900 to-violet-800 p-7 text-white sm:p-9">
+      <div class="absolute -right-12 -top-12 h-44 w-44 rounded-full bg-rose-500/25 blur-2xl"></div>
+      <div class="absolute -left-10 bottom-0 h-36 w-36 rounded-full bg-emerald-500/25 blur-2xl"></div>
+      <div class="relative flex flex-wrap items-center justify-between gap-5">
         <div>
           <h1 class="font-display text-2xl font-extrabold sm:text-3xl">Halo, <span id="sapaNama"></span> 👋</h1>
-          <p class="mt-2 text-slate-300">Berikut ringkasan kegiatan kampusmu di Politeknik Negeri Padang</p>
-          <span id="chipJurusan" class="mt-3 inline-flex items-center gap-2 rounded-full bg-white/10 px-4 py-1.5 text-sm font-medium text-golden-300 backdrop-blur"></span>
+          <p class="mt-2 text-slate-200">Berikut ringkasan kegiatan kampusmu di Politeknik Negeri Padang</p>
+          <span id="chipJurusan" class="mt-3 inline-flex items-center gap-2 rounded-full bg-white/10 px-4 py-1.5 text-sm font-medium text-amber-300 backdrop-blur"></span>
         </div>
-        <div class="grid h-20 w-20 shrink-0 place-items-center rounded-2xl bg-golden-500 font-display text-3xl font-extrabold text-navy-900 shadow-lg" id="avatarHuruf"></div>
+        <div class="grid h-20 w-20 shrink-0 place-items-center rounded-2xl bg-gradient-to-br from-amber-400 to-orange-500 font-display text-3xl font-extrabold text-navy-950 shadow-lg" id="avatarHuruf"></div>
       </div>
     </div>
 
     <!-- ============ STATISTIK ============ -->
     <div class="mt-8 grid gap-5 sm:grid-cols-3">
-      <div class="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
-        <p class="text-sm text-slate-500">Event Diikuti</p>
+      <div class="rounded-2xl border border-slate-200 border-t-4 border-t-rose-500 bg-white p-6 shadow-sm">
+        <p class="text-sm font-medium text-slate-600">Event Diikuti</p>
         <p id="statIkut" class="mt-1 font-display text-3xl font-extrabold text-navy-900">0</p>
       </div>
-      <div class="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
-        <p class="text-sm text-slate-500">Event Sesuai Jurusan</p>
+      <div class="rounded-2xl border border-slate-200 border-t-4 border-t-sky-500 bg-white p-6 shadow-sm">
+        <p class="text-sm font-medium text-slate-600">Event Sesuai Jurusan</p>
         <p id="statJurusan" class="mt-1 font-display text-3xl font-extrabold text-navy-900">0</p>
       </div>
-      <div class="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
-        <p class="text-sm text-slate-500">Total Event Aktif</p>
+      <div class="rounded-2xl border border-slate-200 border-t-4 border-t-emerald-500 bg-white p-6 shadow-sm">
+        <p class="text-sm font-medium text-slate-600">Total Event Aktif</p>
         <p id="statTotal" class="mt-1 font-display text-3xl font-extrabold text-navy-900">0</p>
       </div>
     </div>
@@ -88,7 +90,7 @@
             <p class="mt-1 text-sm text-slate-300">Campus Qualifier Politeknik Negeri Padang — Free Registration!</p>
           </div>
           <a href="https://pmcc.id" target="_blank" rel="noopener"
-             class="shrink-0 rounded-xl bg-golden-500 px-5 py-3 font-display text-sm font-bold text-navy-950 transition hover:bg-golden-400 shadow-lg">
+             class="shrink-0 rounded-xl bg-gradient-to-r from-orange-400 to-amber-400 px-5 py-3 font-display text-sm font-bold text-navy-950 transition hover:from-orange-500 hover:to-amber-500 shadow-lg">
             Daftar di pmcc.id
           </a>
         </div>

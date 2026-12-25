@@ -22,11 +22,12 @@
   <div id="navbar"></div>
 
   <main class="mx-auto flex max-w-md flex-col px-4 py-14 sm:px-6">
-    <div class="rounded-2xl border border-slate-200 bg-white p-8 shadow-sm">
+    <div class="relative overflow-hidden rounded-2xl border border-slate-200 bg-white p-8 shadow-sm">
+      <div class="absolute inset-x-0 top-0 h-1.5 bg-[linear-gradient(90deg,#f43f5e,#f59e0b,#10b981,#0ea5e9,#8b5cf6)]"></div>
       <div class="text-center">
-        <span class="mx-auto grid h-14 w-14 place-items-center rounded-2xl bg-gradient-to-br from-navy-800 to-navy-600 text-2xl text-white">📅</span>
+        <span class="mx-auto grid h-14 w-14 place-items-center rounded-2xl bg-gradient-to-br from-sky-500 via-indigo-500 to-violet-600 text-2xl text-white">📅</span>
         <h1 class="mt-4 font-display text-2xl font-extrabold text-navy-900">Masuk ke EventKampus</h1>
-        <p class="mt-1.5 text-sm text-slate-500">Pantau semua kegiatan kampus PNP dari dashboard pribadimu</p>
+        <p class="mt-1.5 text-sm text-slate-600">Pantau semua kegiatan kampus PNP dari dashboard pribadimu</p>
       </div>
 
       <form id="formLogin" class="mt-7 space-y-4">
@@ -43,7 +44,7 @@
 
         <p id="pesanError" class="hidden rounded-lg bg-rose-50 px-4 py-3 text-sm text-rose-600"></p>
 
-        <button type="submit" class="w-full rounded-xl bg-navy-800 py-3.5 font-display font-bold text-white transition hover:bg-navy-900 shadow-md">
+        <button type="submit" class="w-full rounded-xl bg-gradient-to-r from-orange-400 to-amber-400 py-3.5 font-display font-bold text-navy-950 transition hover:from-orange-500 hover:to-amber-500 shadow-md">
           Masuk
         </button>
       </form>

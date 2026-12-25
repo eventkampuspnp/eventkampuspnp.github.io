@@ -115,7 +115,7 @@ function renderNavbar() {
 
         <!-- Logo -->
         <a href="index.html" class="flex items-center gap-2.5 shrink-0">
-          <span class="grid h-9 w-9 place-items-center rounded-xl bg-gradient-to-br from-navy-800 to-navy-600 text-white">
+          <span class="grid h-9 w-9 place-items-center rounded-xl bg-gradient-to-br from-sky-500 via-indigo-500 to-violet-600 text-white">
             ${I.calendar}
           </span>
           <span class="font-display font-extrabold text-lg text-navy-900">Event<span class="text-golden-500">Kampus</span></span>
@@ -139,7 +139,7 @@ function renderNavbar() {
             <button onclick="Auth.logout();location.href='index.html'" class="hidden sm:inline-flex rounded-xl border border-slate-300 px-3.5 py-2 text-sm font-medium text-slate-600 hover:border-rose-300 hover:text-rose-600 transition">Keluar</button>
           ` : `
             <a href="login.html" class="hidden sm:inline-flex rounded-xl border border-slate-300 px-4 py-2 text-sm font-medium text-slate-700 hover:border-navy-400 hover:text-navy-800 transition">Masuk</a>
-            <a href="register.html" class="rounded-xl bg-golden-500 px-4 py-2 text-sm font-semibold text-navy-900 hover:bg-golden-400 transition shadow-sm">Daftar</a>
+            <a href="register.html" class="rounded-xl bg-gradient-to-r from-orange-400 to-amber-400 px-4 py-2 text-sm font-semibold text-navy-950 hover:from-orange-500 hover:to-amber-500 transition shadow-sm">Daftar</a>
           `}
           <button id="btnMenu" class="lg:hidden grid h-10 w-10 place-items-center rounded-xl border border-slate-300 text-slate-700">${I.menu}</button>
         </div>
@@ -157,7 +157,7 @@ function renderNavbar() {
           ? `<a href="dashboard.html" class="flex-1 rounded-xl bg-navy-800 px-4 py-2.5 text-center font-semibold text-white">Dashboard</a>
              <button onclick="Auth.logout();location.href='index.html'" class="rounded-xl border border-slate-300 px-4 py-2.5 text-slate-600">Keluar</button>`
           : `<a href="login.html" class="flex-1 rounded-xl border border-slate-300 px-4 py-2.5 text-center font-medium text-slate-700">Masuk</a>
-             <a href="register.html" class="flex-1 rounded-xl bg-golden-500 px-4 py-2.5 text-center font-semibold text-navy-900">Daftar</a>`}
+             <a href="register.html" class="flex-1 rounded-xl bg-gradient-to-r from-orange-400 to-amber-400 px-4 py-2.5 text-center font-semibold text-navy-950">Daftar</a>`}
       </div>
     </div>
   </header>`;
@@ -171,11 +171,12 @@ function renderFooter() {
   if (!host) return;
   host.innerHTML = `
   <footer class="bg-navy-950 text-slate-300">
+    <div class="h-1.5 bg-[linear-gradient(90deg,#f43f5e,#f59e0b,#10b981,#0ea5e9,#8b5cf6)]"></div>
     <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-12">
       <div class="grid gap-10 md:grid-cols-4">
         <div class="md:col-span-2">
           <div class="flex items-center gap-2.5">
-            <span class="grid h-9 w-9 place-items-center rounded-xl bg-golden-500 text-navy-900">${I.calendar}</span>
+            <span class="grid h-9 w-9 place-items-center rounded-xl bg-gradient-to-br from-amber-400 to-orange-500 text-navy-950">${I.calendar}</span>
             <span class="font-display font-extrabold text-lg text-white">Event<span class="text-golden-500">Kampus</span></span>
           </div>
           <p class="mt-3 max-w-md text-sm leading-relaxed text-slate-400">
@@ -230,6 +231,9 @@ function kartuEvent(e, extraClass = "") {
 
   return `
   <article class="group flex flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm transition duration-300 hover:-translate-y-1 hover:shadow-xl ${extraClass}">
+
+    <!-- Pita warna kategori di tepi atas kartu (biar tiap kartu ikut berwarna) -->
+    <div class="h-1.5 w-full bg-gradient-to-r ${k.grad}"></div>
 
     <!-- Thumbnail: cover poster di atas gradient kategori (gradient tetap tampil jika cover belum ada) -->
     <div class="relative h-40 overflow-hidden bg-gradient-to-br ${k.grad}">
