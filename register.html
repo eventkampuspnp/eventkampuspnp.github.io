@@ -95,6 +95,8 @@
       localStorage.setItem("ek_users", JSON.stringify(users));
 
       Auth.login({ nama: baru.nama, email: baru.email, jurusan: baru.jurusan });
+      // Tandai kunjungan pertama supaya Beranda menyapa khusus pengguna baru
+      localStorage.setItem("ek_baru", "1");
       toast("Akun berhasil dibuat. Selamat datang! 🎉", "sukses");
       setTimeout(() => (location.href = "index.html"), 900);
     });

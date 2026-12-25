@@ -59,11 +59,11 @@
           <span class="inline-flex items-center gap-2 rounded-full border border-golden-500/40 bg-golden-500/10 px-4 py-1.5 text-xs font-semibold uppercase tracking-widest text-golden-400">
             Politeknik Negeri Padang
           </span>
-          <h1 class="mt-5 font-display text-4xl font-extrabold leading-tight text-white sm:text-5xl">
+          <h1 id="judulHero" class="mt-5 font-display text-4xl font-extrabold leading-tight text-white sm:text-5xl">
             Semua Kegiatan Kampus<br>
             <span class="text-golden-400">dalam Satu Tempat</span>
           </h1>
-          <p class="mt-5 max-w-xl text-base leading-relaxed text-slate-300">
+          <p id="subHero" class="mt-5 max-w-xl text-base leading-relaxed text-slate-300">
             Seminar, lomba, workshop, dan kegiatan
             <strong class="text-white">7 jurusan PNP</strong> — lengkap, terkurasi, selalu update.
           </p>
@@ -303,6 +303,28 @@
     /* ---- Kartu statistik melayang: jumlah event nyata (bukan angka karangan) ---- */
     document.getElementById("heroStatAngka").textContent = EVENTS.length;
     document.getElementById("heroStatLabel").textContent = "event aktif saat ini";
+
+    /* ---- Sapaan personal: jika sudah login, hero menyapa dengan nama user ----
+       (pengunjung belum login tetap melihat judul default "Semua Kegiatan Kampus") */
+    const userAktif = Auth.user();
+    if (userAktif) {
+      const namaDepan = String(userAktif.nama || "").trim().split(/\s+/)[0] || "Mahasiswa";
+      const baruDaftar = localStorage.getItem("ek_baru") === "1";
+      if (baruDaftar) {
+        // Baru daftar → sapaan khusus (sekali saja, tandanya langsung dihapus)
+        document.getElementById("judulHero").innerHTML =
+          `Halo, ${esc(namaDepan)} 👋<br><span class="text-golden-400">Selamat datang di EventKampus!</span>`;
+        document.getElementById("subHero").innerHTML =
+          `Yuk, temukan seminar, lomba, dan kegiatan <strong class="text-white">jurusanmu</strong> — mulai jelajahi sekarang.`;
+        localStorage.removeItem("ek_baru");
+      } else {
+        // Sudah pernah masuk sebelumnya → sapaan "kembali"
+        document.getElementById("judulHero").innerHTML =
+          `Halo, ${esc(namaDepan)} 👋<br><span class="text-golden-400">Selamat datang kembali!</span>`;
+        document.getElementById("subHero").innerHTML =
+          `Berikut ringkasan kegiatan kampusmu di <strong class="text-white">Politeknik Negeri Padang</strong>.`;
+      }
+    }
   </script>
 </body>
 </html>

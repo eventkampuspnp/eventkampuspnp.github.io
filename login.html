@@ -80,6 +80,8 @@
       }
 
       Auth.login({ nama: u.nama, email: u.email, jurusan: u.jurusan });
+      // Pengguna lama: hapus tanda "baru daftar" supaya Beranda menyapa "Selamat datang kembali"
+      localStorage.removeItem("ek_baru");
       toast("Selamat datang, " + u.nama.split(" ")[0] + "! 🎉", "sukses");
 
       // Setelah masuk: langsung ke beranda — jelajahi event dari sana
