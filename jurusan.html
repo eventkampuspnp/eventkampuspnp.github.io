@@ -44,8 +44,8 @@
       <h1 id="judulHal" class="mt-4 font-display text-3xl font-extrabold text-white sm:text-4xl">Kegiatan Jurusan</h1>
       <p id="subHal" class="mt-2 max-w-2xl text-slate-300">Pilih salah satu dari 7 jurusan Politeknik Negeri Padang untuk melihat kegiatan internalnya.</p>
 
-      <!-- Kontrol pencarian + urutan (hanya tampil di mode daftar) -->
-      <div id="kontrol" class="mt-6 hidden gap-3 lg:grid lg:grid-cols-[1fr_220px]">
+      <!-- Kontrol pencarian (hanya tampil di mode daftar) -->
+      <div id="kontrol" class="mt-6 hidden">
         <div class="relative">
           <span class="pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 text-slate-400">
             <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
@@ -53,11 +53,6 @@
           <input id="inpCari" type="text" placeholder="Cari kegiatan di jurusan ini…"
                  class="w-full rounded-xl border-0 bg-white py-3.5 pl-12 pr-4 text-sm text-navy-900 placeholder-slate-400 shadow focus:outline-none focus:ring-2 focus:ring-emerald-400">
         </div>
-        <select id="selUrut" class="rounded-xl border-0 bg-white px-4 py-3.5 text-sm text-navy-900 shadow focus:outline-none focus:ring-2 focus:ring-emerald-400">
-          <option value="dekat">Tanggal Terdekat</option>
-          <option value="jauh">Tanggal Terjauh</option>
-          <option value="populer">Paling Populer</option>
-        </select>
       </div>
     </div>
   </section>
@@ -158,7 +153,7 @@
         ...katAda.map((k) => ({ id: k, label: KATEGORI[k].label, icon: KATEGORI[k].icon })),
       ];
 
-      const state = { q: "", chip: "", urut: "dekat" };
+      const state = { q: "", chip: "" };
 
       function renderChip() {
         chips.innerHTML = daftarChip.map((c) => {
@@ -181,10 +176,7 @@
           return cocokQ && cocokChip;
         });
 
-        hasil.sort((a, b) =>
-          state.urut === "jauh" ? bandingTanggal(b, a)
-          : state.urut === "populer" ? (b.terdaftar || 0) - (a.terdaftar || 0)
-          : bandingTanggal(a, b));
+        hasil.sort(bandingTanggal);
 
         infoHasil.textContent = `Menampilkan ${hasil.length} dari ${daftar.length} kegiatan ${jur.nama}`;
         gridEvent.innerHTML = hasil.map((e) => kartuEvent(e)).join("");
@@ -202,10 +194,9 @@
       }
 
       inpCari.addEventListener("input", (e) => { state.q = e.target.value; tampilkan(); });
-      selUrut.addEventListener("change", (e) => { state.urut = e.target.value; tampilkan(); });
       btnReset.addEventListener("click", () => {
-        state.q = ""; state.chip = ""; state.urut = "dekat";
-        inpCari.value = ""; selUrut.value = "dekat";
+        state.q = ""; state.chip = "";
+        inpCari.value = "";
         tampilkan();
       });
 
